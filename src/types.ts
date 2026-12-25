@@ -24,6 +24,13 @@ export interface ExerciseTempo {
   pauseTop: number; // seconds peak squeeze
 }
 
+export interface ExerciseVideo {
+  videoId: string;
+  title: string;
+  channel: string;
+  note?: string;
+}
+
 export interface Exercise {
   id: AnimationId;
   name: string;
@@ -39,6 +46,7 @@ export interface Exercise {
   avoid: string;
   scienceWhy: string;
   rirTarget: string; // e.g. "1–2 RIR"
+  video?: ExerciseVideo;
   referenceImage?: string;
   referenceCaption?: string;
 }
@@ -89,10 +97,18 @@ export interface DayLog {
   bodyWeight: string;
 }
 
+export interface ChinUpProgress {
+  currentStage: number; // 1..6
+  bestMaxRepsOrSec: string;
+  sessionsDone: Record<number, boolean>; // dayIndex (0=Mon, 2=Wed, 4=Fri) -> boolean
+  notes: string;
+}
+
 export interface WeekData {
   weekKey: string; // e.g. "2026-W52"
   days: Record<number, DayLog>; // 0..6
   customStartTimes: Record<number, string>; // override start time per day
+  chinUp?: ChinUpProgress;
   updatedAt: string;
 }
 

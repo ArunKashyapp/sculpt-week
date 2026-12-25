@@ -1,7 +1,28 @@
-import type { AppStore, DayLog, SetLog, WeekData } from '../types';
+import type { AppStore, ChinUpProgress, DayLog, SetLog, WeekData } from '../types';
 import { getISOWeekKey, shiftWeekKey } from './time';
 
 const STORAGE_KEY = 'sculptweek_store_v1';
+
+export function createEmptyChinUpProgress(defaultStage = 1): ChinUpProgress {
+  return {
+    currentStage: defaultStage,
+    bestMaxRepsOrSec: '',
+    sessionsDone: {},
+    notes: '',
+  };
+}
+
+export function getOrCreateChinUpProgress(store: AppStore, weekKey: string): ChinUpProgress {
+  const wk = store.weeks[weekKey];
+  if (wk?.chinUp) return wk.chinUp;
+  // Inherit stage level from most recent previous week so user never resets!
+  for (let offset = -1; offset >= -6; offset--) {
+    const prevKey = shiftWeekKey(weekKey, offset);
+    const prev = store.weeks[prevKey]?.chinUp;
+    if (prev) return createEmptyChinUpProgress(prev.currentStage);
+  }
+  return createEmptyChinUpProgress(1);
+}
 
 export function createDefaultStore(): AppStore {
   return {

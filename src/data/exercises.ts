@@ -22,6 +22,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'EMG & stretch-mediated hypertrophy studies rank 15°–30° incline DB presses at the top for clavicular (upper) chest growth because dumbbells allow deeper loaded lengthening than barbells.',
     rirTarget: '1–2 RIR',
+    video: { videoId: '5CECBjd7HLQ', title: 'Incline Dumbbell Press', channel: 'Renaissance Periodization' },
   },
   'flat-db-press': {
     id: 'flat-db-press',
@@ -44,6 +45,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Independent arm paths let each pec hit full horizontal adduction under heavy mechanical tension — building mid/lower chest thickness safely.',
     rirTarget: '1–2 RIR',
+    video: { videoId: 'f0hOKO_eD-Q', title: 'Dumbbell Press Master Class', channel: 'Renaissance Periodization' },
   },
   'cable-chest-fly': {
     id: 'cable-chest-fly',
@@ -66,6 +68,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Unlike dumbbell flyes (which drop to zero tension at the top), cables match the pec fibers’ horizontal adduction vector — keeping continuous tension in both the deep stretch and peak squeeze.',
     rirTarget: '0–1 RIR',
+    video: { videoId: '4mfLHnFL0Uw', title: 'Cable Flye Technique', channel: 'Renaissance Periodization' },
   },
   'dumbbell-pullover': {
     id: 'dumbbell-pullover',
@@ -88,6 +91,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'EMG tracking shows pullovers act as a hybrid movement: strong serratus anterior (ribcage frame), lat, and thoracic-stretch stimulus plus sternal-pec tension during the initial pull arc. Ideal finisher after pressing and cable flyes.',
     rirTarget: '1–2 RIR',
+    video: { videoId: 'AAjlNtI1NiI', title: 'Dumbbell Pullover for Chest', channel: 'ATHLEAN-X™' },
     referenceImage: '/anatomy/dumbbell-pullover.jpg',
     referenceCaption: 'Your attached anatomical reference — chest highlighted primary, triceps & lats secondary.',
   },
@@ -112,6 +116,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Allows your shoulder blades to move freely (unlike a pinned bench), adding serratus recruitment and extra paused stretch tension with minimal joint fatigue on pump day.',
     rirTarget: '0–1 RIR',
+    video: { videoId: 'zkU6Ok44_CI', title: 'You CAN Do Pushups, My Friend!', channel: 'Hybrid Calisthenics' },
   },
   'hanging-leg-raise': {
     id: 'hanging-leg-raise',
@@ -134,6 +139,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'EMG & MRI data confirm posterior pelvic tilt (reverse trunk flexion) shifts heavy mechanical load onto the lower rectus abdominis fibers instead of wasting reps on hip flexors.',
     rirTarget: '1–2 RIR',
+    video: { videoId: '7FwGZ8qY5OU', title: 'Hanging Straight Leg Raise', channel: 'Renaissance Periodization' },
     referenceImage: '/anatomy/hanging-leg-raise.jpg',
     referenceCaption: 'Anatomical reference — lower & mid rectus abdominis highlighted primary, obliques & grip secondary.',
   },
@@ -158,6 +164,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Ranked #1 for hypertrophy-driven loaded spinal flexion. Unlike endless bodyweight crunches or static planks, cables allow true progressive overload in the 8–15 rep zone so 6-pack blocks actually thicken.',
     rirTarget: '1 RIR',
+    video: { videoId: 'Tn-XvYG9x7w', title: 'Get Abs In 60 Days (Using Science)', channel: 'Jeff Nippard' },
   },
   'ab-wheel-rollout': {
     id: 'ab-wheel-rollout',
@@ -180,6 +187,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Produces exceptionally high rectus abdominis EMG by resisting spinal extension while loading the abs in a heavily lengthened position — triggering strong core thickness & anti-extension stability.',
     rirTarget: '1–2 RIR',
+    video: { videoId: '1G0y8D5rFDc', title: 'Optimal Core & Six-Pack Training', channel: 'Jeff Nippard' },
   },
   'side-plank-dip': {
     id: 'side-plank-dip',
@@ -202,6 +210,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Dynamic lateral flexion targets the obliques through motion rather than passive static holding, framing the sides of your 6-pack without over-thickening your waist.',
     rirTarget: '1–2 RIR',
+    video: { videoId: '5SVI-rTAUjc', title: 'Side Plank Form Breakdown', channel: 'The Hybrid Athlete' },
   },
   'wrist-curl': {
     id: 'wrist-curl',
@@ -224,6 +233,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'The inner forearm compartment has short, high-torque fibers for both wrist and finger flexion. Loading them through a full finger-roll stretch unlocks far more hypertrophy than static holding alone.',
     rirTarget: '0–1 RIR',
+    video: { videoId: '3VLTzIrnb5g', title: 'How To Do Wrist Curls', channel: 'PureGym' },
   },
   'reverse-wrist-curl': {
     id: 'reverse-wrist-curl',
@@ -246,6 +256,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Dedicated posterior compartment work prevents flexor/extensor strength imbalances (protecting wrists & elbows) while building the visible outer ridge of bigger forearms.',
     rirTarget: '0–1 RIR',
+    video: { videoId: 'VUAjr4OgaOI', title: 'Bigger Forearms & Better Grip', channel: 'Renaissance Periodization' },
   },
   'hammer-curl': {
     id: 'hammer-curl',
@@ -268,6 +279,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Neutral-grip elbow flexion puts the biceps at a slight disadvantage, shifting heavy mechanical tension directly onto the brachioradialis — the biggest visual mass-builder in the upper forearm.',
     rirTarget: '1 RIR',
+    video: { videoId: 'qOe5uDVSqnE', title: 'Best & Worst Forearms Exercises', channel: 'Jeff Nippard', note: 'Short clip' },
   },
   'farmer-carry': {
     id: 'farmer-carry',
@@ -290,6 +302,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'High-load isometric crushing grip boosts forearm vascularity, tendon density, and tall postural alignment — placed strictly AFTER dynamic curls per exercise-order science.',
     rirTarget: 'Near grip fail',
+    video: { videoId: 'LJaq4BS7KpE', title: 'Best Core & Carry Exercise', channel: 'Squat University' },
   },
   'chin-tuck': {
     id: 'chin-tuck',
@@ -312,6 +325,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Forward-head slouch bunches submental skin and erases your jawline even when lean. Chin tucks strengthen deep cervical flexors for an instant, evidence-backed biomechanical jawline lift.',
     rirTarget: 'Crisp alignment',
+    video: { videoId: 'RqcOCBb4arc', title: '10-Min Daily Posture Routine', channel: 'Jeremy Ethier' },
   },
   'incline-walk': {
     id: 'incline-walk',
@@ -334,6 +348,7 @@ export const EXERCISES: Record<AnimationId, Exercise> = {
     scienceWhy:
       'Spot reduction of belly or face fat is biologically impossible. Zone-2 incline walking creates effortless systemic fat loss with almost zero recovery cost to chest & forearm hypertrophy.',
     rirTarget: 'Zone 2 pace',
+    video: { videoId: 'EqBq4KA1Iig', title: '3 Incline Walking Tips to Burn Fat', channel: 'Kaleb', note: 'Short clip' },
   },
 };
 

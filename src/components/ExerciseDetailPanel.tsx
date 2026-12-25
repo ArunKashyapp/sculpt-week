@@ -6,11 +6,13 @@ import {
   FlaskConical,
   ListChecks,
   TrendingUp,
+  Video,
   Wind,
   X,
 } from 'lucide-react';
 import type { Exercise, ScheduledExercise, SetLog } from '../types';
 import { AnatomyAnimator } from './AnatomyAnimator';
+import { YouTubeClipCard } from './YouTubeClipCard';
 import { formatSeconds } from '../utils/time';
 
 interface ExerciseDetailPanelProps {
@@ -36,7 +38,7 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
   onStartRest,
   onClose,
 }) => {
-  const [tab, setTab] = useState<'log' | 'form' | 'science'>('log');
+  const [tab, setTab] = useState<'log' | 'video' | 'form' | 'science'>('log');
   const completedSets = setLogs.filter((s) => s.done).length;
 
   return (
@@ -72,7 +74,7 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
       <AnatomyAnimator key={exercise.id} exercise={exercise} />
 
       {/* Quick switch tabs */}
-      <div className="detail-tabs" role="tablist">
+      <div className="detail-tabs four" role="tablist">
         <button
           type="button"
           role="tab"
@@ -80,7 +82,16 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
           className={`d-tab ${tab === 'log' ? 'active' : ''}`}
           onClick={() => setTab('log')}
         >
-          <ListChecks size={14} /> Log Sets ({completedSets}/{scheduled.sets})
+          <ListChecks size={14} /> Log ({completedSets}/{scheduled.sets})
+        </button>
+        <button
+          type="button"
+          role="tab"
+          aria-selected={tab === 'video'}
+          className={`d-tab ${tab === 'video' ? 'active' : ''}`}
+          onClick={() => setTab('video')}
+        >
+          <Video size={14} /> Video
         </button>
         <button
           type="button"
@@ -89,7 +100,7 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
           className={`d-tab ${tab === 'form' ? 'active' : ''}`}
           onClick={() => setTab('form')}
         >
-          <Wind size={14} /> Form Cues
+          <Wind size={14} /> Form
         </button>
         <button
           type="button"
@@ -152,7 +163,7 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
                   onClick={() => onUpdateSet(idx, { done: !log.done }, !log.done && scheduled.restSeconds > 0)}
                   aria-label={log.done ? `Mark set ${idx + 1} incomplete` : `Complete set ${idx + 1}`}
                 >
-                  {log.done && <Check size={14} strokeWidth={3} />}
+                  {log.done && <Check size={15} strokeWidth={3} />}
                 </button>
               </div>
             ))}
@@ -162,6 +173,22 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
             <button type="button" className="btn-soft-rest" onClick={onStartRest}>
               <Clock size={14} /> Start {formatSeconds(scheduled.restSeconds)} Rest Timer
             </button>
+          )}
+        </div>
+      )}
+
+      {tab === 'video' && (
+        <div className="detail-body">
+          {exercise.video ? (
+            <>
+              <div className="cue-label">Verified Trainer Form Clip</div>
+              <YouTubeClipCard key={exercise.video.videoId} video={exercise.video} />
+              <p className="science-footnote">
+                Tap thumbnail to play right inside the app — zero background video lag when browsing your plan.
+              </p>
+            </>
+          ) : (
+            <p className="science-copy">No clip attached yet.</p>
           )}
         </div>
       )}

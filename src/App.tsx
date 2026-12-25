@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
+  ArrowUpFromLine,
   CalendarDays,
   Check,
   ChevronLeft,
@@ -12,7 +13,7 @@ import {
   Settings,
   Sun,
 } from 'lucide-react';
-import type { AnimationId, AppSettings, AppStore, SetLog } from './types';
+import type { AnimationId, AppSettings, AppStore, ChinUpProgress, SetLog } from './types';
 import { EXERCISES } from './data/exercises';
 import { FACE_CUT_HABITS, FOCUS_META, SCIENCE_PILLARS, WEEKLY_PLAN } from './data/weekPlan';
 import {
@@ -28,18 +29,20 @@ import {
   getCurrentWeekKey,
   getExerciseSetLogs,
   getLastWeekBest,
+  getOrCreateChinUpProgress,
   getOrCreateDayLog,
   getOrCreateWeek,
   loadStore,
   saveStore,
 } from './utils/storage';
+import { ChinUpLab } from './components/ChinUpLab';
 import { ExerciseDetailPanel } from './components/ExerciseDetailPanel';
 import { FaceCutPanel } from './components/FaceCutPanel';
 import { MuscleMapMini } from './components/MuscleMapMini';
 import { RestTimer } from './components/RestTimer';
 import { WeekSettingsModal } from './components/WeekSettingsModal';
 
-type ViewMode = 'day' | 'week' | 'science';
+type ViewMode = 'day' | 'week' | 'chinups' | 'science';
 
 export function App() {
   const [store, setStore] = useState<AppStore>(() => loadStore());
@@ -76,6 +79,7 @@ export function App() {
   const todayIdx = getTodayDayIndex();
 
   const weekData = useMemo(() => getOrCreateWeek(store, weekKey), [store, weekKey]);
+  const chinUpProgress = useMemo(() => getOrCreateChinUpProgress(store, weekKey), [store, weekKey]);
   const dayPlan = WEEKLY_PLAN[selectedDay];
   const dayLog = useMemo(() => getOrCreateDayLog(weekData, selectedDay), [weekData, selectedDay]);
 
@@ -205,6 +209,31 @@ export function App() {
     }));
   };
 
+  const handleUpdateChinUp = (patch: Partial<ChinUpProgress>) => {
+    setStore((prev) => {
+      const wk = getOrCreateWeek(prev, weekKey);
+      const cu = getOrCreateChinUpProgress(prev, weekKey);
+      return {
+        ...prev,
+        weeks: {
+          ...prev.weeks,
+          [weekKey]: {
+            ...wk,
+            chinUp: { ...cu, ...patch },
+            updatedAt: new Date().toISOString(),
+          },
+        },
+      };
+    });
+  };
+
+  const handleToggleChinUpSession = (dIdx: number) => {
+    const cu = getOrCreateChinUpProgress(store, weekKey);
+    handleUpdateChinUp({
+      sessionsDone: { ...cu.sessionsDone, [dIdx]: !cu.sessionsDone[dIdx] },
+    });
+  };
+
   const handleUpdateSettings = (patch: Partial<AppSettings>) => {
     setStore((prev) => ({
       ...prev,
@@ -330,7 +359,7 @@ export function App() {
         </div>
 
         {/* Navigation sub-tabs */}
-        <div className="nav-tabs-bar">
+        <div className="nav-tabs-bar desktop-tabs-only">
           <div className="nav-tabs-inner">
             <button
               type="button"
@@ -344,7 +373,14 @@ export function App() {
               className={`nav-tab ${viewMode === 'week' ? 'active' : ''}`}
               onClick={() => switchView('week')}
             >
-              <CalendarDays size={13} /> Full Week Timetable
+              <CalendarDays size={13} /> Full Week
+            </button>
+            <button
+              type="button"
+              className={`nav-tab ${viewMode === 'chinups' ? 'active' : ''}`}
+              onClick={() => switchView('chinups')}
+            >
+              <ArrowUpFromLine size={13} /> Chin-Up Lab
             </button>
             <button
               type="button"
@@ -551,6 +587,28 @@ export function App() {
                   })}
                 </section>
 
+                {/* Bonus Chin-Up Lab Shortcut on Mon / Wed / Fri */}
+                {(selectedDay === 0 || selectedDay === 2 || selectedDay === 4) && (
+                  <button
+                    type="button"
+                    className="card chinup-banner"
+                    onClick={() => switchView('chinups')}
+                  >
+                    <span className="chinup-banner-icon">
+                      <ArrowUpFromLine size={17} />
+                    </span>
+                    <span className="chinup-banner-text">
+                      <strong>Chin-Up Practice Day · Level {chinUpProgress.currentStage}/6</strong>
+                      <span>
+                        {chinUpProgress.sessionsDone[selectedDay]
+                          ? 'Checked off for today — nice work!'
+                          : 'Tap to open your 10-min chin-up progression & video guide'}
+                      </span>
+                    </span>
+                    <ChevronRight size={17} className="muted-icon" />
+                  </button>
+                )}
+
                 {/* Daily Face Cut / Debloat Habits */}
                 <FaceCutPanel habitsDone={dayLog.habitsDone} onToggleHabit={handleToggleHabit} />
 
@@ -694,6 +752,17 @@ export function App() {
           </section>
         )}
 
+        {/* CHIN-UP BUILDER VIEW */}
+        {viewMode === 'chinups' && (
+          <ChinUpLab
+            progress={chinUpProgress}
+            weekKey={weekKey}
+            onUpdate={handleUpdateChinUp}
+            onToggleSession={handleToggleChinUpSession}
+            onStartRest={(sec, lbl) => startRest(sec, lbl)}
+          />
+        )}
+
         {/* SCIENCE & PLAN VIEW */}
         {viewMode === 'science' && (
           <section className="science-view">
@@ -799,6 +868,42 @@ export function App() {
           onClose={() => setTimer((t) => ({ ...t, active: false, running: false }))}
         />
       )}
+
+      {/* Smartphone Fixed Bottom Navigation Bar */}
+      <nav className="mobile-bottom-nav" aria-label="Mobile navigation">
+        <button
+          type="button"
+          className={`mb-item ${viewMode === 'day' ? 'active' : ''}`}
+          onClick={() => switchView('day')}
+        >
+          <Play size={18} />
+          <span>Today</span>
+        </button>
+        <button
+          type="button"
+          className={`mb-item ${viewMode === 'week' ? 'active' : ''}`}
+          onClick={() => switchView('week')}
+        >
+          <CalendarDays size={18} />
+          <span>Week</span>
+        </button>
+        <button
+          type="button"
+          className={`mb-item ${viewMode === 'chinups' ? 'active' : ''}`}
+          onClick={() => switchView('chinups')}
+        >
+          <ArrowUpFromLine size={18} />
+          <span>Chin-Ups</span>
+        </button>
+        <button
+          type="button"
+          className={`mb-item ${viewMode === 'science' ? 'active' : ''}`}
+          onClick={() => switchView('science')}
+        >
+          <FlaskConical size={18} />
+          <span>Science</span>
+        </button>
+      </nav>
 
       {/* Settings & Backup Modal */}
       <WeekSettingsModal
