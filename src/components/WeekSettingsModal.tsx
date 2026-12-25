@@ -33,7 +33,7 @@ export const WeekSettingsModal: React.FC<WeekSettingsModalProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `sculptweek-backup-${weekKey}.json`;
+    a.download = `oddevens-workout-backup-${weekKey}.json`;
     a.click();
     URL.revokeObjectURL(url);
     setStatus('Exported local backup JSON.');

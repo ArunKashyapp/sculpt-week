@@ -1,4 +1,4 @@
-# SculptWeek
+# Oddeven's Workout
 
 Fast, zero-ad weekly gym planner focused strictly on:
 - **Slightly bigger, shaped chest** (`19 direct pec sets + 3 pullover sets / wk`)

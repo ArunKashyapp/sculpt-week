@@ -267,7 +267,7 @@ export function App() {
               <Dumbbell size={16} strokeWidth={2.4} />
             </span>
             <div>
-              <span className="brand-name">SculptWeek</span>
+              <span className="brand-name">Oddeven&apos;s Workout</span>
               <span className="brand-sub">Zero Ads · Local Save</span>
             </div>
           </div>
