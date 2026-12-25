@@ -82,7 +82,10 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
           className={`d-tab ${tab === 'log' ? 'active' : ''}`}
           onClick={() => setTab('log')}
         >
-          <ListChecks size={14} /> Log ({completedSets}/{scheduled.sets})
+          <ListChecks size={13} />
+          <span>
+            Log <span className="tab-count mono">{completedSets}/{scheduled.sets}</span>
+          </span>
         </button>
         <button
           type="button"
@@ -91,7 +94,8 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
           className={`d-tab ${tab === 'video' ? 'active' : ''}`}
           onClick={() => setTab('video')}
         >
-          <Video size={14} /> Video
+          <Video size={13} />
+          <span>Video</span>
         </button>
         <button
           type="button"
@@ -100,7 +104,8 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
           className={`d-tab ${tab === 'form' ? 'active' : ''}`}
           onClick={() => setTab('form')}
         >
-          <Wind size={14} /> Form
+          <Wind size={13} />
+          <span>Form</span>
         </button>
         <button
           type="button"
@@ -109,7 +114,8 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
           className={`d-tab ${tab === 'science' ? 'active' : ''}`}
           onClick={() => setTab('science')}
         >
-          <FlaskConical size={14} /> Science
+          <FlaskConical size={13} />
+          <span>Science</span>
         </button>
       </div>
 

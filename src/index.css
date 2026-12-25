@@ -2317,3 +2317,339 @@ input {
     padding: 0 12px;
   }
 }
+
+/* ------------------- BULLETPROOF SMARTPHONE NO-OVERFLOW POLISH ------------------- */
+html,
+body,
+#root,
+.app-shell,
+.main-container {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.workspace-grid > *,
+.col-left > *,
+.col-right > *,
+.science-grid > *,
+.week-grid > *,
+.card,
+.timeline-row,
+.tl-content,
+.habit-text,
+.chinup-banner-text {
+  min-width: 0;
+}
+
+.mini-progress-pill,
+.cu-hero-pill,
+.slot-pill,
+.rir-pill,
+.rest-pill {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Keep Rest Timer floating ABOVE the open exercise bottom-sheet drawer! */
+.rest-timer-bar {
+  z-index: 120;
+}
+
+.rest-timer-info {
+  min-width: 0;
+  flex: 1;
+}
+
+.rt-icon {
+  flex-shrink: 0;
+}
+
+.rest-timer-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  font-size: 12.5px;
+  opacity: 0.9;
+}
+
+.rest-timer-actions {
+  flex-shrink: 0;
+}
+
+.tab-count {
+  font-size: 10px;
+  opacity: 0.72;
+}
+
+/* Phase badge clean flex row — never blocks the artwork on narrow phones */
+.animator-stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.phase-badge {
+  position: static;
+  align-self: stretch;
+  justify-content: space-between;
+  border-radius: 0;
+  padding: 6px 12px;
+  background: #171a1f;
+  backdrop-filter: none;
+  font-size: 11px;
+}
+
+@media (max-width: 640px) {
+  /* Ultra-compact 2-row sticky header (~88px instead of 135px!) */
+  .topbar-inner {
+    padding: 8px 12px;
+    gap: 6px 8px;
+  }
+
+  .brand {
+    gap: 7px;
+  }
+
+  .brand-name {
+    font-size: 14px;
+  }
+
+  .topbar-right {
+    gap: 4px;
+  }
+
+  .live-clock-chip {
+    font-size: 10.5px;
+    padding: 4px 7px;
+    gap: 4px;
+  }
+
+  .live-clock-chip .sep,
+  .live-clock-chip > span:nth-child(2) {
+    /* Show crisp live time only on ultra-narrow headers; full date is right below in Day Hero! */
+    display: none;
+  }
+
+  .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+
+  .week-switcher {
+    padding: 2px;
+  }
+
+  .week-label {
+    padding: 3px 6px;
+    gap: 6px;
+    font-size: 12px;
+  }
+
+  /* ALL 7 DAYS FIT SIMULTANEOUSLY — ZERO LEFT/RIGHT SCROLLING! */
+  .day-strip {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 4px;
+    overflow-x: visible;
+    margin-bottom: 12px;
+    padding-bottom: 0;
+  }
+
+  .day-chip {
+    min-width: 0 !important;
+    flex: none !important;
+    padding: 7px 2px 6px;
+    border-radius: 10px;
+    align-items: center;
+    text-align: center;
+    gap: 1px;
+  }
+
+  .day-chip-top {
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .day-short {
+    font-size: 9.5px;
+    letter-spacing: 0.01em;
+  }
+
+  .day-date {
+    font-size: 15px;
+    line-height: 1.15;
+  }
+
+  .day-chip-title {
+    display: none;
+  }
+
+  .day-chip-bar {
+    width: 78%;
+    height: 3px;
+    margin-top: 2px;
+  }
+
+  .today-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  /* ALL 6 CHIN-UP STAGES FIT IN A 3×2 GRID — ZERO LEFT/RIGHT SCROLLING! */
+  .stage-strip {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    overflow-x: visible;
+  }
+
+  .stage-pill {
+    min-width: 0;
+    padding: 8px 4px;
+  }
+
+  .stage-name {
+    font-size: 10.5px;
+    white-space: normal;
+    text-align: center;
+  }
+
+  /* Tighter hero date & timeline stats — zero orphan wraps */
+  .day-date-line {
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .timeline-row {
+    grid-template-columns: 58px 22px minmax(0, 1fr) 14px;
+    gap: 6px;
+    padding: 10px 6px;
+  }
+
+  .timeline-row.warmup {
+    grid-template-columns: 58px 22px minmax(0, 1fr);
+  }
+
+  .tl-time {
+    font-size: 10.5px;
+  }
+
+  .tl-end {
+    font-size: 9.5px;
+  }
+
+  .tl-title {
+    font-size: 13.5px;
+  }
+
+  .tl-stats {
+    font-size: 11px;
+  }
+
+  /* Slimmer animation stage inside mobile drawer so sets show above the fold! */
+  .modal-sheet.full .animator-stage {
+    aspect-ratio: auto;
+  }
+
+  .modal-sheet.full .anatomy-svg {
+    max-height: 196px;
+    width: 100%;
+  }
+
+  .modal-sheet.full .ref-image {
+    max-height: 185px;
+  }
+
+  .modal-sheet.full .detail-panel {
+    padding: 12px 12px 92px;
+  }
+
+  .detail-head {
+    margin-bottom: 8px;
+  }
+
+  .detail-title {
+    font-size: 17px;
+  }
+
+  .detail-meta-row {
+    gap: 4px;
+    margin-bottom: 4px;
+  }
+
+  .slot-pill,
+  .rir-pill,
+  .rest-pill {
+    font-size: 10px;
+    padding: 2.5px 6.5px;
+  }
+
+  .detail-tabs.four {
+    gap: 2px;
+    padding: 2px;
+  }
+
+  .d-tab {
+    flex-direction: column;
+    gap: 2px;
+    padding: 7px 2px;
+    font-size: 10px;
+  }
+
+  .phase-badge {
+    font-size: 10px;
+    padding: 5px 10px;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .phase-tempo {
+    font-size: 9.5px;
+  }
+
+  /* Cleaner Rest Timer proportions on 360px phones */
+  .rest-timer-bar {
+    bottom: calc(68px + env(safe-area-inset-bottom));
+    width: calc(100% - 14px);
+  }
+
+  .rest-timer-inner {
+    padding: 8px 10px;
+    gap: 6px;
+  }
+
+  .rest-timer-clock {
+    font-size: 15px;
+  }
+
+  .rt-btn {
+    padding: 5px 7px;
+    font-size: 11px;
+  }
+
+  /* Chin-Up header pill & Science header badges clean stacking */
+  .overview-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+
+  .sci-pillar-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 5px;
+  }
+
+  .face-cut-head {
+    align-items: center;
+  }
+
+  .face-cut-card {
+    padding: 14px;
+  }
+
+  .app-shell.has-timer {
+    padding-bottom: calc(162px + env(safe-area-inset-bottom));
+  }
+}

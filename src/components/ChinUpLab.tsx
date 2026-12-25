@@ -163,6 +163,15 @@ const PRACTICE_DAYS = [
   { dayIndex: 4, label: 'Fri', sub: 'Finish strong' },
 ];
 
+const STAGE_SHORT_NAMES: Record<number, string> = {
+  1: 'Dead Hang',
+  2: 'Scap Pull',
+  3: 'Negatives',
+  4: 'Assisted',
+  5: 'Strict 1–3',
+  6: '3×6–10',
+};
+
 export const ChinUpLab: React.FC<ChinUpLabProps> = ({
   progress,
   weekKey,
@@ -184,7 +193,7 @@ export const ChinUpLab: React.FC<ChinUpLabProps> = ({
             clean reps (plus huge bonus forearm & bicep growth!).
           </p>
         </div>
-        <span className="wk-big-pct mono">{doneCount}/3</span>
+        <span className="slot-pill mono cu-hero-pill">{doneCount}/3 this wk</span>
       </div>
 
       {/* Stage Stepper Pills */}
@@ -202,7 +211,7 @@ export const ChinUpLab: React.FC<ChinUpLabProps> = ({
               onClick={() => onUpdate({ currentStage: st.level })}
             >
               <span className="mono stage-num">L{st.level}</span>
-              <span className="stage-name">{st.name.split(' ')[0]}</span>
+              <span className="stage-name">{STAGE_SHORT_NAMES[st.level]}</span>
             </button>
           );
         })}
