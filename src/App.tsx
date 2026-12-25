@@ -22,6 +22,7 @@ import {
   formatWeekRange,
   getDateForDayIndex,
   getTodayDayIndex,
+  pad2,
   shiftWeekKey,
 } from './utils/time';
 import {
@@ -69,6 +70,13 @@ export function App() {
     saveStore(store);
   }, [store]);
 
+  // Live device clock (ticks every second for accurate date, time & active block highlight)
+  const [now, setNow] = useState<Date>(() => new Date());
+  useEffect(() => {
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
+  }, []);
+
   // Apply light/dark theme attribute on <html>
   useEffect(() => {
     document.documentElement.dataset.theme = store.settings.theme;
@@ -76,7 +84,17 @@ export function App() {
 
   const currentWeekKey = getCurrentWeekKey();
   const isCurrentWeek = weekKey === currentWeekKey;
-  const todayIdx = getTodayDayIndex();
+  const todayIdx = (() => {
+    const d = now.getDay();
+    return d === 0 ? 6 : d - 1;
+  })();
+  const isSelectedToday = isCurrentWeek && selectedDay === todayIdx;
+  const nowMinutes = now.getHours() * 60 + now.getMinutes();
+  const liveDateLabel = now.toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short' });
+  const liveTimeLabel = now.toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
+  const handleStartNow = () => {
+    handleSetStartTime(selectedDay, `${pad2(now.getHours())}:${pad2(now.getMinutes())}`);
+  };
 
   const weekData = useMemo(() => getOrCreateWeek(store, weekKey), [store, weekKey]);
   const chinUpProgress = useMemo(() => getOrCreateChinUpProgress(store, weekKey), [store, weekKey]);
@@ -333,6 +351,12 @@ export function App() {
           </div>
 
           <div className="topbar-right">
+            <div className="live-clock-chip mono" title="Live device date & time">
+              <span className="live-pulse" />
+              <span>{liveDateLabel}</span>
+              <span className="sep">·</span>
+              <strong>{liveTimeLabel}</strong>
+            </div>
             <div className="wk-progress-chip mono" title="Weekly completed sets">
               <span className="dot primary" />
               {weeklyStats.pct}% wk
@@ -470,17 +494,24 @@ export function App() {
                   </div>
 
                   <div className="day-hero-actions">
-                    <label className="inline-time-edit">
-                      <Clock size={14} />
-                      <span>Start</span>
-                      <input
-                        type="time"
-                        value={dayStartTime}
-                        onChange={(e) => handleSetStartTime(selectedDay, e.target.value)}
-                        className="time-input sm mono"
-                        aria-label="Workout start time"
-                      />
-                    </label>
+                    <div className="time-controls-row">
+                      <label className="inline-time-edit">
+                        <Clock size={14} />
+                        <span>Start</span>
+                        <input
+                          type="time"
+                          value={dayStartTime}
+                          onChange={(e) => handleSetStartTime(selectedDay, e.target.value)}
+                          className="time-input sm mono"
+                          aria-label="Workout start time"
+                        />
+                      </label>
+                      {isSelectedToday && (
+                        <button type="button" className="btn-start-now" onClick={handleStartNow}>
+                          Now
+                        </button>
+                      )}
+                    </div>
                     <button type="button" className="btn-primary" onClick={startNextIncomplete}>
                       <Play size={14} fill="currentColor" /> Animate & Start
                     </button>
@@ -491,7 +522,15 @@ export function App() {
                 <section className="card timeline-card">
                   <div className="section-head">
                     <h2>Today’s Exact Schedule</h2>
-                    <span className="mono muted-sm">{dayPlan.exercises.length} exercises</span>
+                    <span className="mono muted-sm">
+                      {isSelectedToday
+                        ? nowMinutes < schedule.startMin
+                          ? `Starts in ${schedule.startMin - nowMinutes}m`
+                          : nowMinutes >= schedule.endMin
+                            ? 'Window complete'
+                            : 'LIVE NOW'
+                        : `${dayPlan.exercises.length} exercises`}
+                    </span>
                   </div>
 
                   {/* Warm-up Block */}
@@ -527,11 +566,13 @@ export function App() {
                     const doneCount = logs.filter((l) => l.done).length;
                     const isComplete = doneCount === slot.exercise.sets;
                     const isActive = ex.id === selectedExId;
+                    const isLiveNow =
+                      isSelectedToday && nowMinutes >= slot.startMin && nowMinutes < slot.endMin;
 
                     return (
                       <div
                         key={ex.id}
-                        className={`timeline-row exercise ${isActive ? 'active' : ''} ${isComplete ? 'done' : ''}`}
+                        className={`timeline-row exercise ${isActive ? 'active' : ''} ${isComplete ? 'done' : ''} ${isLiveNow ? 'live-now' : ''}`}
                         onClick={() => openExercise(ex.id)}
                         role="button"
                         tabIndex={0}
@@ -562,6 +603,7 @@ export function App() {
                         <div className="tl-content">
                           <div className="tl-top-row">
                             <span className="tl-title">{ex.name}</span>
+                            {isLiveNow && <span className="live-slot-tag mono">NOW</span>}
                             {ex.referenceImage && <span className="ref-tag">Anatomy Art</span>}
                           </div>
                           <div className="tl-stats mono">

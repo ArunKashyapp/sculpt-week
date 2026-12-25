@@ -2245,3 +2245,75 @@ input {
     padding: 9px 6px;
   }
 }
+
+/* ----------------------------- LIVE DATE & TIME ----------------------------- */
+.live-clock-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 11.5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.live-pulse {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--green);
+  box-shadow: 0 0 0 0 rgba(31, 157, 104, 0.55);
+  animation: livePulse 2s ease-out infinite;
+}
+
+@keyframes livePulse {
+  0% { box-shadow: 0 0 0 0 rgba(31, 157, 104, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(31, 157, 104, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(31, 157, 104, 0); }
+}
+
+.time-controls-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-start-now {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-size: 12px;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.timeline-row.live-now {
+  border-color: var(--green);
+  background: rgba(31, 157, 104, 0.08);
+}
+
+.live-slot-tag {
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #fff;
+  background: var(--green);
+  padding: 2px 6px;
+  border-radius: 999px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .live-clock-chip {
+    font-size: 10.5px;
+    padding: 4px 8px;
+  }
+  .btn-start-now {
+    min-height: 42px;
+    padding: 0 12px;
+  }
+}
