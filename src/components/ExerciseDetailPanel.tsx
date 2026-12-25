@@ -53,6 +53,15 @@ export const ExerciseDetailPanel: React.FC<ExerciseDetailPanelProps> = ({
             {scheduled.restSeconds > 0 && (
               <span className="rest-pill mono">Rest {formatSeconds(scheduled.restSeconds)}</span>
             )}
+            {exercise.video && (
+              <button
+                type="button"
+                className="video-jump-pill"
+                onClick={() => setTab('video')}
+              >
+                <Video size={11} /> Watch clip
+              </button>
+            )}
           </div>
           <h2 className="detail-title">{exercise.name}</h2>
           <p className="detail-sub">

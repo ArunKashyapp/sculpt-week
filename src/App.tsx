@@ -616,6 +616,12 @@ export function App() {
                             <span className={doneCount > 0 ? 'accent-text' : ''}>
                               {doneCount}/{slot.exercise.sets} sets
                             </span>
+                            {ex.video && (
+                              <>
+                                <span className="sep">·</span>
+                                <span className="tl-vid-hint">▶ Video</span>
+                              </>
+                            )}
                           </div>
                           {slot.exercise.suggestedNote && (
                             <div className="tl-note">{slot.exercise.suggestedNote}</div>
